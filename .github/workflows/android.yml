@@ -1,7 +1,7 @@
 name: Android APK
 on: [workflow_dispatch, push]
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-24.04
@@ -17,3 +17,10 @@ jobs:
         with:
           name: figcraft-apk
           path: apps/figcraft-android/android/app/build/outputs/apk/debug/*.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp apps/figcraft-android/android/app/build/outputs/apk/debug/*.apk figcraft.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest figcraft.apk --title "Figcraft Android (latest build)" --notes "Automatic build of commit ${{ github.sha }}." --target ${{ github.sha }}
