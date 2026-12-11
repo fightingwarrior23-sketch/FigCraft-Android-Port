@@ -1,0 +1,21 @@
+[package]
+name = "figcraft-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# No [lints] inheritance: JNI needs `unsafe`, which the workspace forbids.
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+figcraft-engine = { workspace = true }
+figcraft-text = { workspace = true }
+figcraft-ui-egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "clipboard", "android-native-activity"] }
+egui = { workspace = true }
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+jni = "0.21"
+log = { workspace = true }
+android_logger = "0.15"
